@@ -36,6 +36,82 @@ For rapid, automated deployment on a fresh Raspberry Pi Zero 2 W running **Raspb
    dtoverlay=dwc2
    gpu_mem=256
    ```
+
+
+---
+
+## 1.3 Connecting the Pi to Local Wi-Fi (Headless Setup) 📶 (•̀ᴗ•́)و ̑̑
+
+Use this to put the Pi on your home network so you can SSH in, install packages and run updates. Casting itself still uses Wi-Fi Direct (P2P) and needs no router.
+
+> [!NOTE]
+> The Pi Zero 2 W supports **2.4 GHz only**. Use a 2.4 GHz SSID (or a dual-band router with band steering off).
+
+### Option A: Raspberry Pi Imager (Recommended)
+1. Open **Raspberry Pi Imager** and choose `Raspberry Pi OS (Legacy, 32-bit) Lite`.
+2. Click the **⚙️ gear icon** (OS customisation) and set:
+   - Hostname: `raspberrypi`
+   - Enable SSH (password authentication)
+   - Username / password: `chromecast` / *(your password)*
+   - Configure wireless LAN: SSID, password and **Wi-Fi country** (e.g. `TR`)
+3. Write the card, insert it into the Pi and power on.
+
+### Option B: Manual config on the `bootfs` partition
+Create a file named `wpa_supplicant.conf` in `bootfs` (next to `ssh`):
+
+```ini
+country=TR
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+    ssid="YOUR_WIFI_NAME"
+    psk="YOUR_WIFI_PASSWORD"
+    key_mgmt=WPA-PSK
+}
+```
+
+The file is moved to `/etc/wpa_supplicant/` automatically on first boot.
+
+### Option C: Already booted (via USB Ethernet or keyboard)
+```bash
+sudo raspi-config nonint do_wifi_country TR
+sudo raspi-config nonint do_wifi_ssid_passphrase "YOUR_WIFI_NAME" "YOUR_WIFI_PASSWORD"
+```
+
+### Find the Pi and connect over SSH
+```bash
+# From your PC (wait ~90 seconds after first boot)
+ssh chromecast@raspberrypi.local
+
+# If .local doesn't resolve, find the IP in your router's device list, then:
+ssh chromecast@192.168.1.XXX
+```
+
+Verify the connection on the Pi:
+```bash
+iwgetid -r          # shows connected SSID
+hostname -I         # shows local IP
+ping -c 3 8.8.8.8   # internet check
+```
+
+Now continue with **Step 2: One-Liner Automated Installer**.
+
+### Switching Wi-Fi Networks Later
+```bash
+sudo raspi-config nonint do_wifi_ssid_passphrase "NEW_WIFI_NAME" "NEW_PASSWORD"
+sudo systemctl restart dhcpcd
+```
+Or run `menu` and use the **Wi-Fi Ağı** card in the Dashboard.
+
+> [!WARNING]
+> **Wi-Fi + Casting Coexistence:** The Pi has a single radio shared between `wlan0` (your router) and `p2p-wlan0-0` (the cast link). If it's on local Wi-Fi while casting, the P2P group is forced onto the router's channel, which can cause stutter. For best 1080p quality, **disconnect from the local Wi-Fi (or stop `wpa_supplicant` on `wlan0`) before casting**, and keep `sudo iwconfig wlan0 power off` applied.
+
+| Symptom | Fix |
+|---|---|
+| Can't find `raspberrypi.local` | Check your router's client list, or use the IP address directly |
+| Wi-Fi never connects | Check the SSID/password and Wi-Fi country, and make sure the network is 2.4 GHz |
+| `rfkill: Wi-Fi is blocked` | `sudo rfkill unblock wifi` or set the Wi-Fi country in `raspi-config` |
 3. Create an empty file named `ssh` in `bootfs`.
 
 ### Step 2: One-Liner Automated Installer (on Raspberry Pi SSH)
