@@ -1,0 +1,11 @@
+[Unit]
+Description=LazyCast Miracast Receiver
+BindsTo=lazycast.service
+After=lazycast.service
+
+[Service]
+ExecStart=:/bin/bash -c 'cd -- "$(systemctl show --property=WorkingDirectory --value lazycast.service)" && exec /bin/bash ./all.sh'
+Restart=always
+RestartSec=3
+TimeoutStopSec=5
+StandardOutput=null

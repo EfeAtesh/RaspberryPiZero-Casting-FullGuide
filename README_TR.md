@@ -1,4 +1,6 @@
 # Sistem Mimarisi, Gereksinim Şartnamesi ve Kurulum Kılavuzu (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+
+[USB tablet yansıtma](scripts/tablet/README.md)
 ## Kablosuz Ekran Yansıtma Alıcı Sistemi (Miracast / WFD)
 **Hedef Platform:** Raspberry Pi Zero 2 W  
 **Motor Profili:** Yüksek Kaliteli 1080p Video Akışı (Player 2 / Donanımsal Tamponlu)  
