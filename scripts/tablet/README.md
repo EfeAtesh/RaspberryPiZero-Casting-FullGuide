@@ -17,7 +17,9 @@ kullanır. Başka bir kurulum hesabı için LazyCast systemd ortamında
 
 Tablet bağlanınca bekleme ekranı bağlantı veya izin durumunu gösterir.
 Yansıtma kapanınca menüye dönülür. Aynı tablet yeniden takıldığında oturum açılır.
-Video uzun kenarı en fazla 1024 piksel, 30 FPS ve 3 Mb/sn H.264 olarak ayarlanır.
+USB oturumu açılırken akışın uzun kenarı HDMI ekran boyutuna ve tabletin en-boy oranına göre hesaplanır. H.264 akışı en fazla 30 FPS gönderilir.
+Tablet döndüğünde donanım oynatıcısı yeni video biçimiyle yeniden başlatılır.
+USB yayını sırasında HDMI arka planı siyahtır.
 Bu akış görüntü taşır. HDMI çıkış modu Pi’nin mevcut ekran ayarından gelir.
 
 ```bash
