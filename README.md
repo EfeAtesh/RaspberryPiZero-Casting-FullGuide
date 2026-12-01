@@ -19,7 +19,7 @@ gpu_mem=256
 
 ## 2. Connect from your computer over SSH
 
-Connect HDMI, insert the card and power the Pi through **PWR IN**. Connect your computer to the same local network. Open **Terminal** on macOS/Linux or **PowerShell** on Windows.
+Connect HDMI, insert the card and power the Pi through **PWR IN**. Connect your computer to the same local network. Open **Terminal** on macOS/Linux or **PowerShell** on Windows. Mine is called chromecast
 
 ```bash
 ssh chromecast@raspberrypi.local
@@ -28,6 +28,8 @@ ssh chromecast@raspberrypi.local
 Accept the host key on the first connection, then enter the password you set in Imager. When the prompt shows `chromecast@raspberrypi`, you're in the Pi's shell.
 
 If `raspberrypi.local` fails to resolve, find the Pi’s IP under **Connected devices** in your router and run `ssh chromecast@PI_IP`, replacing `PI_IP` with that address. If the connection times out before asking for a password, check that the Pi joined Wi-Fi and that SSH is enabled.
+
+**Make sure that you are on 2.4GHz network of your wifi. Other wise you will not connect to your raspberry pi.**
 
 ## 3. Install on the Pi over SSH
 
